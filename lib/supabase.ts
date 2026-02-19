@@ -18,6 +18,7 @@ export type Collection = {
   features: string[];
   image: string;
   images: string[];
+  is_featured?: boolean;
   created_at?: string;
 };
 

@@ -1,32 +1,45 @@
 'use client';
 
+import {useState, useEffect} from 'react';
 import {motion} from 'motion/react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {ArrowRight} from 'lucide-react';
-
-const collections = [
-  {
-    id: 'raw-denim',
-    title: 'Raw Denim Series',
-    description: 'Unwashed, untreated, and pure. The foundation of authentic jeanswear.',
-    image: 'https://picsum.photos/600/800?random=1',
-  },
-  {
-    id: 'sustainable-blends',
-    title: 'Eco-Weave Blends',
-    description: 'Organic cotton and recycled polyester blends for a sustainable future.',
-    image: 'https://picsum.photos/600/800?random=2',
-  },
-  {
-    id: 'stretch-tech',
-    title: 'Performance Stretch',
-    description: 'Advanced elasticity without compromising the authentic denim look.',
-    image: 'https://picsum.photos/600/800?random=3',
-  },
-];
+import {supabase, type Collection} from '@/lib/supabase';
+import {collections as staticCollections} from '@/lib/data';
 
 export function FeaturedCollections() {
+  const [collections, setCollections] = useState<Collection[]>([]);
+
+  useEffect(() => {
+    async function fetchFeatured() {
+      if (supabase) {
+        try {
+          const {data} = await supabase
+            .from('collections')
+            .select('*')
+            .eq('is_featured', true)
+            .limit(3);
+          
+          if (data && data.length > 0) {
+            setCollections(data);
+            return;
+          }
+        } catch (e) {
+          console.error('Error fetching featured collections', e);
+        }
+      }
+      
+      // Fallback to static data (first 3 items)
+      setCollections(staticCollections.slice(0, 3).map(c => ({
+        ...c,
+        long_description: c.longDescription
+      })));
+    }
+
+    fetchFeatured();
+  }, []);
+
   return (
     <section className="py-24 bg-white">
       <div className="container mx-auto px-4 md:px-6">
@@ -59,24 +72,26 @@ export function FeaturedCollections() {
               transition={{delay: index * 0.1, duration: 0.5}}
               className="group cursor-pointer"
             >
-              <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-slate-100 mb-4">
-                <Image
-                  src={collection.image}
-                  alt={collection.title}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-black/0 transition-colors group-hover:bg-black/10" />
-              </div>
-              <h3 className="font-serif text-xl font-bold text-slate-900 mb-2 group-hover:text-blue-900 transition-colors">
-                {collection.title}
-              </h3>
-              <p className="text-slate-600 mb-4 line-clamp-2">
-                {collection.description}
-              </p>
-              <span className="inline-flex items-center text-sm font-medium text-blue-900 group-hover:underline underline-offset-4">
-                Explore Collection
-              </span>
+              <Link href={`/collections/${collection.id}`}>
+                <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-slate-100 mb-4">
+                  <Image
+                    src={collection.image}
+                    alt={collection.title}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-black/0 transition-colors group-hover:bg-black/10" />
+                </div>
+                <h3 className="font-serif text-xl font-bold text-slate-900 mb-2 group-hover:text-blue-900 transition-colors">
+                  {collection.title}
+                </h3>
+                <p className="text-slate-600 mb-4 line-clamp-2">
+                  {collection.description}
+                </p>
+                <span className="inline-flex items-center text-sm font-medium text-blue-900 group-hover:underline underline-offset-4">
+                  Explore Collection
+                </span>
+              </Link>
             </motion.div>
           ))}
         </div>

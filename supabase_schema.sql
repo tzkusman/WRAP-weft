@@ -11,7 +11,8 @@ create table public.collections (
   long_description text not null,
   features text[] not null default '{}',
   image text not null,
-  images text[] not null default '{}'
+  images text[] not null default '{}',
+  is_featured boolean default false
 );
 
 -- Create contacts table
@@ -38,7 +39,7 @@ create policy "Enable insert access for all users" on public.contacts
   for insert with check (true);
 
 -- Seed data for collections
-insert into public.collections (title, category, description, long_description, features, image, images)
+insert into public.collections (title, category, description, long_description, features, image, images, is_featured)
 values
   (
     'Raw Denim Series',
@@ -47,7 +48,8 @@ values
     'Our Raw Denim Series pays homage to the origins of denim. Woven on vintage shuttle looms, these fabrics feature a tight, irregular weave that develops a unique patina over time. Ideal for heritage brands and denim purists who value character and longevity.',
     ARRAY['100% Cotton', 'Selvedge Edge', 'Heavyweight (14oz+)', 'Sanforized & Unsanforized options'],
     'https://picsum.photos/800/1000?random=1',
-    ARRAY['https://picsum.photos/800/1000?random=1', 'https://picsum.photos/800/1000?random=11', 'https://picsum.photos/800/1000?random=12']
+    ARRAY['https://picsum.photos/800/1000?random=1', 'https://picsum.photos/800/1000?random=11', 'https://picsum.photos/800/1000?random=12'],
+    true
   ),
   (
     'Eco-Weave Blends',
@@ -56,7 +58,8 @@ values
     'The Eco-Weave collection represents our commitment to the planet. By blending GOTS-certified organic cotton with REPREVE® recycled polyester, we create fabrics that are soft, durable, and environmentally responsible. Perfect for modern, eco-conscious fashion lines.',
     ARRAY['GOTS Certified Organic Cotton', 'Recycled Polyester', 'Low-impact Dyes', 'Soft Handfeel'],
     'https://picsum.photos/800/1000?random=2',
-    ARRAY['https://picsum.photos/800/1000?random=2', 'https://picsum.photos/800/1000?random=21', 'https://picsum.photos/800/1000?random=22']
+    ARRAY['https://picsum.photos/800/1000?random=2', 'https://picsum.photos/800/1000?random=21', 'https://picsum.photos/800/1000?random=22'],
+    true
   ),
   (
     'Performance Stretch',
@@ -65,7 +68,8 @@ values
     'Engineered for movement, our Performance Stretch line utilizes dual-core spun yarns to provide superior recovery and comfort. These fabrics look like authentic rigid denim but feel like your favorite activewear, making them ideal for the modern urban lifestyle.',
     ARRAY['High Elasticity', 'Shape Retention', 'Breathable', 'Authentic Slub Character'],
     'https://picsum.photos/800/1000?random=3',
-    ARRAY['https://picsum.photos/800/1000?random=3', 'https://picsum.photos/800/1000?random=31', 'https://picsum.photos/800/1000?random=32']
+    ARRAY['https://picsum.photos/800/1000?random=3', 'https://picsum.photos/800/1000?random=31', 'https://picsum.photos/800/1000?random=32'],
+    true
   ),
   (
     'Vintage Selvedge',
@@ -74,7 +78,8 @@ values
     'Woven on restored Toyoda shuttle looms, our Vintage Selvedge collection captures the essence of mid-century denim. The slow weaving process creates a fabric with rich texture and a distinctive "self-edge" that prevents unraveling. A true collector''s choice.',
     ARRAY['Shuttle Loom Woven', 'Red/Blue ID', 'Rope Dyed Indigo', 'Natural irregularities'],
     'https://picsum.photos/800/1000?random=4',
-    ARRAY['https://picsum.photos/800/1000?random=4', 'https://picsum.photos/800/1000?random=41', 'https://picsum.photos/800/1000?random=42']
+    ARRAY['https://picsum.photos/800/1000?random=4', 'https://picsum.photos/800/1000?random=41', 'https://picsum.photos/800/1000?random=42'],
+    false
   ),
   (
     'Summer Linen',
@@ -83,7 +88,8 @@ values
     'Our Summer Linen collection combines the breathability of flax with the softness of cotton. These lightweight fabrics feature a subtle slub texture and a crisp hand, making them perfect for summer shirting, dresses, and relaxed trousers.',
     ARRAY['Breathable', 'Natural Cooling', 'Textured Surface', 'Garment Dye Ready'],
     'https://picsum.photos/800/1000?random=5',
-    ARRAY['https://picsum.photos/800/1000?random=5', 'https://picsum.photos/800/1000?random=51', 'https://picsum.photos/800/1000?random=52']
+    ARRAY['https://picsum.photos/800/1000?random=5', 'https://picsum.photos/800/1000?random=51', 'https://picsum.photos/800/1000?random=52'],
+    false
   ),
   (
     'Industrial Canvas',
@@ -92,5 +98,6 @@ values
     'Built to last, our Industrial Canvas is a heavyweight fabric designed for the toughest conditions. Tightly woven from 2-ply yarns, it offers exceptional abrasion resistance and water repellency. Ideal for jackets, bags, and utility pants.',
     ARRAY['Heavyweight (12-18oz)', 'Abrasion Resistant', 'Water Repellent Finish', 'Tight Weave'],
     'https://picsum.photos/800/1000?random=6',
-    ARRAY['https://picsum.photos/800/1000?random=6', 'https://picsum.photos/800/1000?random=61', 'https://picsum.photos/800/1000?random=62']
+    ARRAY['https://picsum.photos/800/1000?random=6', 'https://picsum.photos/800/1000?random=61', 'https://picsum.photos/800/1000?random=62'],
+    false
   );
